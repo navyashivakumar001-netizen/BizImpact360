@@ -26,17 +26,6 @@ def add_company(company_name, industry, business_size):
         # Ensure the connection is always closed
         connection.close()
 
-    connection = get_connection()
-    cursor = connection.cursor()
-
-    cursor.execute("""
-        INSERT INTO companies (company_name, industry, business_size)
-        VALUES (?, ?, ?)
-    """, (company_name, industry, business_size))
-
-    connection.commit()
-    connection.close()
-
 
 def get_companies():
     """Return a list of companies ordered by newest first.

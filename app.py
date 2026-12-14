@@ -2,9 +2,18 @@ import streamlit as st
 
 from src.config import settings
 from src.db.init_db import create_tables
+from src.ui.advisor_page import render_advisor_page
+from src.ui.auto_analysis_page import render_auto_analysis_page
 from src.ui.company_page import render_company_page
 from src.ui.dashboard_page import render_dashboard_page
+from src.ui.decision_page import render_decision_page
+from src.ui.impact_page import render_impact_page
+from src.ui.prediction_page import render_prediction_page
+from src.ui.process_page import render_process_page
+from src.ui.reports_page import render_reports_page
 from src.ui.requirements_page import render_requirements_page
+from src.ui.risk_page import render_risk_page
+from src.ui.simulation_page import render_simulation_page
 from src.ui.theme import apply_enterprise_theme, render_module_placeholder
 
 # -------------------------------------------------
@@ -34,21 +43,26 @@ mode_label = "OFFLINE MODE • SQLite" if settings.is_offline() else "HYBRID MOD
 st.sidebar.caption(f"Status: {mode_label}")
 st.sidebar.divider()
 
-menu = st.sidebar.radio(
+NAV_ITEMS = {
+    "📈 Business Overview": "Dashboard",
+    "🤖 Automatic Business Check": "Automated Analysis",
+    "💡 Business Advisor": "Business Advisor",
+    "🏢 Your Company": "Company Management",
+    "📋 Business Needs": "Requirements",
+    "🎯 Decision Impact": "Impact Analysis",
+    "⚙️ Process Improvement": "Process Analysis",
+    "🔮 Try Different Options": "What-if Simulation",
+    "⚠️ What Could Go Wrong?": "Risk Analysis",
+    "📉 What May Happen Next": "Future Prediction",
+    "🧠 Choose the Best Option": "Decision Intelligence",
+    "📄 Business Reports": "Reports",
+}
+
+selected_label = st.sidebar.radio(
     "Navigation",
-    [
-        "Dashboard",
-        "Company Management",
-        "Requirements",
-        "Impact Analysis",
-        "Process Analysis",
-        "What-if Simulation",
-        "Risk Analysis",
-        "Future Prediction",
-        "Decision Intelligence",
-        "Reports",
-    ],
+    list(NAV_ITEMS.keys()),
 )
+menu = NAV_ITEMS[selected_label]
 
 # -------------------------------------------------
 # PAGE ROUTING (ALL 10 NAVIGATION OPTIONS)
@@ -192,10 +206,28 @@ PLACEHOLDER_SPECS = {
 
 if menu == "Dashboard":
     render_dashboard_page()
+elif menu == "Automated Analysis":
+    render_auto_analysis_page()
+elif menu == "Business Advisor":
+    render_advisor_page()
 elif menu == "Company Management":
     render_company_page()
 elif menu == "Requirements":
     render_requirements_page()
+elif menu == "Impact Analysis":
+    render_impact_page()
+elif menu == "Process Analysis":
+    render_process_page()
+elif menu == "What-if Simulation":
+    render_simulation_page()
+elif menu == "Risk Analysis":
+    render_risk_page()
+elif menu == "Future Prediction":
+    render_prediction_page()
+elif menu == "Decision Intelligence":
+    render_decision_page()
+elif menu == "Reports":
+    render_reports_page()
 elif menu in PLACEHOLDER_SPECS:
     spec = PLACEHOLDER_SPECS[menu]
     render_module_placeholder(

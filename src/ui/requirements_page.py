@@ -12,7 +12,7 @@ from src.services.requirements_service import (
     get_requirements,
     update_requirement,
 )
-from src.ui.theme import render_page_header
+from src.ui.theme import render_page_header, render_page_purpose
 
 
 def _safe_index(options, value, default=0):
@@ -26,10 +26,16 @@ def _safe_index(options, value, default=0):
 def render_requirements_page():
     """Render the Requirements Management page."""
     render_page_header(
-        "Requirements Management",
-        "Create, filter, update, and manage business requirements by company.",
+        "Business Needs",
+        "Write down what improvements or changes your business needs.",
         badge_text="Active Module",
         badge_type="active",
+    )
+    render_page_purpose(
+        what_it_does="Tracks the goals, upgrades, or fixes your business needs.",
+        why_needed="Helps you prioritize what matters most and link it to impact and risk checks.",
+        what_required="Select a company, enter a short name, description, priority, and status.",
+        what_result="An organized list of business needs you can filter, update, or remove.",
     )
 
     try:
